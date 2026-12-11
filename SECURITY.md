@@ -1,21 +1,23 @@
-# Security Policy
+# セキュリティポリシー
 
-## Supported Versions
+## 対応対象
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+ix-sflow-grafana は、NEC UNIVERGE IX シリーズの sFlow データを収集し、Grafana で可視化するセルフホスト向けの構成です。セキュリティ修正の対象は `main` ブランチの最新版です。過去のコミットへの修正のバックポートは行いません。
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+このリポジトリのインストーラ、同梱スクリプト（オプションの `decapd` を含む）、設定例、SQL、Grafana ダッシュボードなどに起因する問題は、下記の窓口に報告してください。Grafana、PostgreSQL、pmacct、Grafana プラグイン、ルータのファームウェアなど、依存コンポーネント自体の脆弱性は、各開発元・ベンダーの報告窓口に連絡してください。ただし、このリポジトリの設定や依存バージョンの指定が影響する場合は、こちらにも報告してください。
 
-## Reporting a Vulnerability
+## 脆弱性の報告
 
-Use this section to tell people how to report a vulnerability.
+[GitHub の非公開脆弱性報告フォーム](https://github.com/yuuturn/ix-sflow-grafana/security/advisories/new)から報告してください。公開 Issue や Pull Request には、未修正の脆弱性の詳細を投稿しないでください。
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+報告には、分かる範囲で以下を含めてください。
+
+- 使用しているコミット ID、影響を受ける機能・設定、関連する依存コンポーネントのバージョン
+- 再現に必要な条件と最小限の手順、想定される影響
+- 必要に応じて、匿名化したログや設定の抜粋、サンプルデータ
+
+`.env` の実ファイル、パスワード、API トークン、実環境の sFlow データやパケットキャプチャは添付しないでください。IP アドレスなどの識別情報は、匿名化するかダミーデータに置き換えてください。
+
+## 安全な運用
+
+Grafana や sFlow の受信ポート（標準構成では UDP 6343）をインターネットに直接公開しないでください。Grafana へのアクセスは信頼できるネットワークや VPN に制限し、sFlow は信頼できる送信元からのみ受信できるようファイアウォールで制限してください。Grafana へのアクセス方法は [運用手順](docs/operations.md#2-アクセス)を参照してください。
